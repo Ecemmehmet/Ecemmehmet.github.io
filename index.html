@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitanemmee Mektup ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --heart-color: #ff4d6d;
+            --daisy-center: #f9d71c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #fff5f7, #ffe3e8, #fff0f5, #fce4ec);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            font-family: 'Lato', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- 1. AŞAMA: PAPATYALAR --- */
+        .daisy-container {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            /* Center the container */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: startFadeOut 1s forwards 4s;
+            z-index: 100;
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 600px) {
+            .daisy-container {
+                transform: translate(-50%, -40%) scale(0.7);
+                /* Scale down and move up slightly */
+            }
+
+            .envelope {
+                transform: scale(0.85);
+            }
+
+            .letter-wrapper {
+                top: 55%;
+                /* Adjust vertical position */
+            }
+        }
+
+        .daisy {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 80px;
+            height: 300px;
+            /* Included stem height */
+            transform-origin: bottom center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            transform: translate(-50%, -50%) scale(0);
+            /* Start hidden/small */
+        }
+
+        /* Grouping Positioning */
+        /* Back Left */
+        .daisy:nth-child(1) {
+            left: 10px;
+            z-index: 1;
+            transform: rotate(-15deg) scale(0.9);
+            animation: bloom 1.5s ease-out backwards 0.2s;
+        }
+
+        /* Back Right */
+        .daisy:nth-child(2) {
+            right: 10px;
+            z-index: 1;
+            transform: rotate(15deg) scale(0.9);
+            animation: bloom 1.5s ease-out backwards 0.4s;
+        }
+
+        /* Front Center */
+        .daisy:nth-child(3) {
+            left: 50%;
+            margin-left: -40px;
+            /* Half of width */
+            bottom: -20px;
+            /* Slightly lower */
+            z-index: 2;
+            transform: scale(1.1);
+            animation: bloom 1.5s ease-out backwards 0.6s;
+        }
+
+        .flower-head {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            z-index: 2;
+            /* On top of stem */
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(calc(-50% + var(--end-x)), calc(-50% + var(--end-y))) scale(var(--end-scale)) rotate(var(--end-rotate));
+                opacity: 0;
+            }
+        }
+
+        .stem {
+            width: 8px;
+            height: 220px;
+            /* Rest of the height */
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            border-radius: 4px;
+            margin-top: -10px;
+            /* Connect to head */
+            position: relative;
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            background: linear-gradient(to bottom right, #66bb6a, #43a047);
+            width: 40px;
+            height: 20px;
+            border-radius: 0 50% 0 50%;
+            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Randomize leaves */
+        .daisy:nth-child(1) .leaf {
+            top: 60px;
+            left: -20px;
+            transform: rotate(-10deg);
+        }
+
+        .daisy:nth-child(2) .leaf {
+            top: 80px;
+            right: -20px;
+            transform: rotate(190deg) scaleX(-1);
+        }
+
+        .daisy:nth-child(3) .leaf:nth-of-type(1) {
+            top: 50px;
+            left: -25px;
+            transform: rotate(-20deg);
+        }
+
+        .daisy:nth-child(3) .leaf:nth-of-type(2) {
+            top: 120px;
+            right: -25px;
+            transform: rotate(200deg) scaleX(-1);
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 60px;
+            background: radial-gradient(circle at 50% 10%, #fff 60%, #ffe6e9 100%);
+            border-radius: 50% 50% 10% 10%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center bottom;
+            margin-left: -10px;
+            margin-top: -60px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .petal::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 60%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 20px;
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #ff8c00);
+            border-radius: 50%;
+            z-index: 2;
+            /* Center is top of petals */
+            box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.2), 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .center::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(#cc8400 15%, transparent 16%),
+                radial-gradient(#cc8400 15%, transparent 16%);
+            background-size: 6px 6px;
+            background-position: 0 0, 3px 3px;
+            opacity: 0.3;
+            border-radius: 50%;
+        }
+
+        @keyframes sway {
+            0% {
+                transform: rotate(-5deg);
+            }
+
+            100% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes startFadeOut {
+            to {
+                opacity: 0;
+                transform: scale(1.5);
+                /* Fly out effect */
+                visibility: hidden;
+            }
+        }
+
+        /* --- 2. AŞAMA: KALP ANİMASYONU --- */
+        #canvas-container {
+            position: absolute;
+            opacity: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            /* Start centered */
+            animation: fadeIn 1s forwards 4s, moveUpAndFade 1s forwards 8s;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes moveUpAndFade {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -150%);
+            }
+        }
+
+        /* --- 3. AŞAMA: MEKTUP --- */
+        .letter-wrapper {
+            position: absolute;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s forwards 8s;
+            cursor: pointer;
+            z-index: 200;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, #ff8fa3, #ff4d6d);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite ease-in-out;
+            border: 2px solid #ffccd5;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        /* Wax Seal Effect */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #d32f2f, #b71c1c);
+            border-radius: 50%;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4), inset 2px 2px 5px rgba(255, 255, 255, 0.2);
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #c62828;
+        }
+
+        .wax-seal::after {
+            content: '❤️';
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            }
+
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 15px 30px rgba(255, 77, 109, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            }
+        }
+
+        .envelope::after {
+            content: "Bebeğimm ❤️";
+            color: white;
+            font-size: 24px;
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin-top: 100px;
+            /* Push text down below seal */
+        }
+
+        .envelope::before {
+            /* Envelope flap hint */
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            /* Adjusted for wider envelope */
+            border-right: 160px solid transparent;
+            border-top: 110px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+
+        .paper {
+            position: absolute;
+            width: 280px;
+            height: 350px;
+            /* Taller paper */
+            background: #fffdf0;
+            /* Cream color */
+            top: 10px;
+            /* Initial hidden pos */
+            z-index: -1;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            /* Bouncy effect */
+            padding: 30px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 22px;
+            font-family: 'Great Vibes', cursive;
+            /* Fancy font for letter */
+            line-height: 1.6;
+            color: #d6336c;
+            border: 1px solid #eec;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            border-radius: 5px;
+            background-image: radial-gradient(#eee 1px, transparent 1px);
+            background-size: 20px 20px;
+            /* Initially hidden */
+        }
+
+        .paper p {
+            margin: 10px 0;
+        }
+
+        .paper strong {
+            font-size: 28px;
+            color: #b71c1c;
+        }
+
+        .letter-wrapper.open .paper {
+            transform: translateY(-220px) rotate(-2deg);
+            z-index: 50;
+            /* Above envelope */
+            opacity: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .letter-wrapper.open .envelope {
+            animation: none;
+            /* Stop pulsing when open */
+        }
+
+        /* Ambient Floating Hearts */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ffb3c1;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Daisies will be generated by JS -->
+    <div id="daisy-container" class="daisy-container"></div>
+
+    <div id="canvas-container">
+        <canvas id="heartCanvas"></canvas>
+    </div>
+
+    <div class="letter-wrapper" onclick="this.classList.toggle('open')">
+        <div class="paper">
+            <p><strong>Bebeğimm,</strong></p>
+            <p>Benim güzeller güzelim, Hayatımın en büyük şansı,<br>her günümde daha çok seviyor, daha fazla aşık
+                oluyorum sana.</p>
+            <p>Nice beraber senelerimiz olsun</p>
+            <p>Seni çooook seviyorumm ❤️</p>
+        </div>
+        <div class="envelope">
+            <div class="wax-seal"></div>
+        </div>
+    </div>
+    <script>
+        // --- Çiçek Patlaması ---
+        function createFlowerExplosion() {
+            const container = document.getElementById('daisy-container');
+            const flowerCount = 30; // More flowers!
+
+            for (let i = 0; i < flowerCount; i++) {
+                const daisy = document.createElement('div');
+                daisy.classList.add('daisy');
+
+                // Randomize position for explosion effect
+                // They start at center (due to container centering) and animate out
+                // We'll use custom properties for the end position
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 200 + 100; // 100px to 300px spread
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+
+                // Randomize scale and rotation
+                const scale = Math.random() * 0.5 + 0.5; // 0.5 to 1.0
+                const rotation = Math.random() * 60 - 30; // -30 to 30 deg
+
+                daisy.style.setProperty('--end-x', `${x}px`);
+                daisy.style.setProperty('--end-y', `${y}px`);
+                daisy.style.setProperty('--end-rotate', `${rotation}deg`);
+                daisy.style.setProperty('--end-scale', `${scale}`);
+                daisy.style.animation = `explode 1s cubic-bezier(0.25, 1, 0.5, 1) forwards ${Math.random() * 0.5}s`;
+
+                // Inner HTML for daisy
+                let petalsHtml = '';
+                for (let j = 0; j < 18; j++) {
+                    petalsHtml += `<div class="petal" style="transform: rotate(${j * 20}deg)"></div>`;
+                }
+
+                daisy.innerHTML = `
+                    <div class="flower-head">
+                        <div class="center"></div>
+                        ${petalsHtml}
+                    </div>
+                    <div class="stem"></div>
+                    <div class="leaf"></div>
+                `;
+
+                // Random leaf positioning
+                const leaf = daisy.querySelector('.leaf');
+                if (Math.random() > 0.5) {
+                    leaf.style.left = '-20px';
+                    leaf.style.transform = 'rotate(-10deg)';
+                } else {
+                    leaf.style.right = '-20px';
+                    leaf.style.transform = 'rotate(190deg) scaleX(-1)';
+                }
+                leaf.style.top = (Math.random() * 100 + 50) + 'px';
+
+                container.appendChild(daisy);
+            }
+        }
+
+        createFlowerExplosion();
+
+
+        // --- Arka Plan Kalp Yağmuru ---
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's'; // 5-8s duration
+            heart.style.opacity = Math.random() * 0.5 + 0.1;
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createFloatingHeart, 500); // Add a heart every 500ms
+
+        // --- Kalp Animasyonu ---
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        let isFormingHeart = false; // Flag to control formation
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            calculateHeartPoints(); // Recalculate heart points on resize
+        }
+
+        // Ensure points exist on load
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const heartPoints = [];
+        const TOTAL_PARTICLES = 1200; // Much more particles for filled effect
+
+        // Kalp formülü noktaları (Updated scale for responsiveness)
+        // Base scale on smaller screen dimension
+        function calculateHeartPoints() {
+            heartPoints.length = 0; // Clear existing
+
+            if (particles.length === 0) return; // Wait for particles init
+
+            // Use smaller dimension to fit heart on screen
+            const scale = Math.min(canvas.width, canvas.height) / 35;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            // Generate random points INSIDE the heart
+            for (let i = 0; i < TOTAL_PARTICLES; i++) {
+                // Random t
+                const t = Math.random() * Math.PI * 2;
+                // Random radius factor (sqrt for uniform distribution in area)
+                const r = Math.sqrt(Math.random());
+
+                // Parametric equations for heart boundary
+                let x = 16 * Math.pow(Math.sin(t), 3);
+                // Correct formula (standard cartesian)
+                let y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+
+                // Scale by random factor 'r' to fill inside
+                x *= r;
+                y *= r;
+
+                // Adjust for canvas coordinates:
+                // Canvas Y increases downwards. So -y creates upright heart.
+                heartPoints.push({
+                    x: x * scale + centerX,
+                    y: -y * scale + centerY
+                });
+            }
+        }
+
+        function init() {
+            // Set canvas size initially
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            // Create particles scattered across full screen FIRST
+            particles.length = 0;
+            for (let i = 0; i < TOTAL_PARTICLES; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 2, // Random X velocity
+                    vy: (Math.random() - 0.5) * 2, // Random Y velocity
+                    target: null, // assigned in animate
+                    size: Math.random() * 3 + 1, // Variance in size
+                    speed: 0.05 // Initial random movement speed base
+                });
+            }
+
+            // Then calculate target points
+            calculateHeartPoints();
+
+            // Start formation after 4 seconds (matching CSS fade-in)
+            setTimeout(() => {
+                isFormingHeart = true;
+            }, 4000);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Recalculate target if needed (e.g. initial load or resize)
+            if (heartPoints.length === 0) calculateHeartPoints();
+
+            particles.forEach((p, index) => {
+
+                if (isFormingHeart) {
+                    // Moving towards heart shape SLOWLY
+                    const target = heartPoints[index % heartPoints.length];
+                    if (target) {
+                        // Very slow ease for "olabildiğince yavaş" effect
+                        // Use a smaller factor like 0.008 or 0.01
+                        p.x += (target.x - p.x) * 0.015;
+                        p.y += (target.y - p.y) * 0.015;
+                    }
+                } else {
+                    // Floating randomly before formation
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Bounce off edges
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                }
+
+                ctx.fillStyle = `rgba(255, 77, 109, ${isFormingHeart ? 0.8 : 0.5})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // --- Sparkle Cursor Trail ---
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.15) return; // Limit creation rate
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            sparkle.style.width = Math.random() * 4 + 2 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.background = `hsl(${Math.random() * 60 + 40}, 100%, 70%)`; // Gold/Yellow ish
+            sparkle.style.position = 'absolute';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.boxShadow = '0 0 10px #fff';
+            sparkle.style.zIndex = '9999';
+            sparkle.style.animation = 'sparkleFade 1s linear forwards';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+
+        // CSS for sparkle if not present
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes sparkleFade {
+                0% { opacity: 1; transform: scale(1); }
+                100% { opacity: 0; transform: scale(0.1); }
+            }
+            .confetti {
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                background-color: #f00;
+                animation: confetti-fall 3s linear forwards;
+                z-index: 300;
+                pointer-events: none;
+            }
+            @keyframes confetti-fall {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+
+        // --- Letter interaction & Typewriter ---
+        const letterWrapper = document.querySelector('.letter-wrapper');
+        const paperContent = document.querySelector('.paper');
+        // Store original HTML content
+        const originalTextHTML = `
+            <p><strong>Bebeğimm,</strong></p>
+            <p>Benim güzeller güzelim, Hayatımın en büyük şansı,<br>her günümde daha çok seviyor, daha fazla aşık oluyorum sana.</p>
+            <p>Nice beraber senelerimiz olsun</p>
+            <p>Seni çooook seviyorumm ❤️</p>
+        `;
+
+        // Remove inline onclick to avoid conflict/double toggle, or just work with it.
+        // We will remove the inline attribute to be clean.
+        letterWrapper.removeAttribute('onclick');
+
+        let isOpened = false;
+        letterWrapper.addEventListener('click', () => {
+            if (!isOpened) {
+                letterWrapper.classList.add('open');
+                isOpened = true;
+
+                // Trigger Confetti
+                confettiShower();
+
+                // Typewriter Effect
+                typeWriterHTML(originalTextHTML, paperContent);
+            } else {
+                letterWrapper.classList.remove('open');
+                isOpened = false;
+            }
+        });
+
+        function typeWriterHTML(html, element) {
+            // Re-build text with animation
+            element.innerHTML = '';
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            const nodes = Array.from(tempDiv.children); // p tags
+
+            let delay = 300; // Start delay to allow paper to rise
+            nodes.forEach((node, index) => {
+                // We clone the node to remove references and make it fresh
+                const newNode = node.cloneNode(true);
+                newNode.style.opacity = '0';
+                newNode.style.animation = `fadeIn 0.8s forwards ${delay / 1000}s`;
+                element.appendChild(newNode);
+                delay += 1000; // Delay next paragraph
+            });
+        }
+
+        function confettiShower() {
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                // Center origin around envelope roughly or random top
+                confetti.style.left = (Math.random() * 100) + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = ['#ff4d6d', '#ff8fa3', '#fff0f5', '#ffd700', '#fff'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                confetti.style.opacity = Math.random() + 0.5;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Heart Pulse on Click
+        canvas.addEventListener('click', (e) => {
+            // Pulse effect: scatter particles slightly
+            particles.forEach(p => {
+                p.x += (Math.random() - 0.5) * 50;
+                p.y += (Math.random() - 0.5) * 50;
+            });
+        });
+
+        init();
+        animate();
+    </script>
+</body>
